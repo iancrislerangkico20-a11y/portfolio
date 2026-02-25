@@ -178,3 +178,43 @@ footer {
 .close:hover {
     color: #8e44ad;
 }
+
+/* Modal Controls */
+.modal-content {
+    position: relative;
+}
+
+.modal-controls button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0,0,0,0.6);
+    color: #fff;
+    border: none;
+    font-size: 2rem;
+    padding: 5px 12px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.modal-controls button:hover {
+    background-color: #8e44ad;
+}
+
+.prev { left: 10px; }
+.next { right: 10px; }
+
+/* Modal image fade-in/out effect */
+#modalImage {
+    opacity: 0; /* start invisible */
+    transition: opacity 0.5s ease-in-out; /* smooth transition */
+    display: block;
+    max-width: 100%;
+    max-height: 80vh;
+    margin: 0 auto;
+}
+
+#modalImage.show {
+    opacity: 1; /* visible when class 'show' is added */
+}

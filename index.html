@@ -78,15 +78,16 @@
 </footer>
 
 <!-- MODAL -->
+<!-- MODAL -->
 <div id="projectModal" class="modal">
     <span class="close" onclick="closeModal()">&times;</span>
+
     <div class="modal-content">
-        <img src="thesis1.jpg">
-        <img src="thesis2.jpg">
-        <img src="thesis3.jpg">
-        <img src="thesis4.jpg">
-        <img src="thesis5.jpg">
-        <img src="thesis6.jpg">
+        <img id="modalImage" src="thesis1.jpg" alt="Project Screenshot">
+        <div class="modal-controls">
+            <button class="prev" onclick="prevImage()">&#10094;</button>
+            <button class="next" onclick="nextImage()">&#10095;</button>
+        </div>
     </div>
 </div>
 
@@ -98,6 +99,56 @@ function openModal() {
 function closeModal() {
     document.getElementById("projectModal").style.display = "none";
 }
+</script>
+
+<script>
+const images = ["thesis1.jpg", "thesis2.jpg", "thesis3.jpg"]; // add more if needed
+let currentIndex = 0;
+
+function openModal() {
+    document.getElementById("projectModal").style.display = "block";
+    showImage(currentIndex);
+}
+
+function closeModal() {
+    document.getElementById("projectModal").style.display = "none";
+}
+
+function showImage(index) {
+    const modalImage = document.getElementById("modalImage");
+    
+    if(index < 0) index = images.length - 1;
+    if(index >= images.length) index = 0;
+    currentIndex = index;
+
+    modalImage.classList.remove("show");
+
+    setTimeout(() => {
+        modalImage.src = images[currentIndex];
+        modalImage.classList.add("show");
+    }, 100);
+}
+
+// Navigation
+function nextImage() { showImage(currentIndex + 1); }
+function prevImage() { showImage(currentIndex - 1); }
+
+// Close modal on outside click
+window.onclick = function(event) {
+    const modal = document.getElementById("projectModal");
+    if (event.target == modal) {
+        closeModal();
+    }
+}
+
+// Keyboard navigation
+document.addEventListener("keydown", function(event) {
+    if(document.getElementById("projectModal").style.display === "block") {
+        if(event.key === "ArrowRight") nextImage();
+        if(event.key === "ArrowLeft") prevImage();
+        if(event.key === "Escape") closeModal();
+    }
+});
 </script>
 
 </body>
